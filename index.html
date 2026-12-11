@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Planner</title><link rel="stylesheet" href="style.css"></head><body>
+
+<section id="auth" class="auth hidden">
+  <div class="card authbox">
+    <h1>🎓 Campus Planner</h1><p class="sub">과제와 일정을 한눈에 관리하세요</p>
+    <div class="tabs"><button class="tab on" data-m="login">로그인</button><button class="tab" data-m="register">회원가입</button></div>
+    <form id="authForm">
+      <input id="a_user" placeholder="아이디 (영문/숫자 4~20자)" required autocomplete="username">
+      <input id="a_name" placeholder="이름" class="reg hidden">
+      <input id="a_pw" type="password" placeholder="비밀번호 (6자 이상)" required autocomplete="current-password">
+      <button class="btn" id="authBtn">로그인</button>
+      <p class="err" id="authErr"></p>
+    </form>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <header><b>🎓 Campus Planner</b>
+    <nav><button data-p="assign" class="nav on">과제</button><button data-p="table" class="nav">시간표</button><button data-p="notice" class="nav">공지사항</button></nav>
+    <span><span id="who"></span> <button class="btn sm ghost" id="logout">로그아웃</button></span></header>
+  <main>
+    <section id="p_assign" class="page">
+      <div class="head"><h2>과제 목록</h2><button class="btn" id="addA">+ 과제 등록</button></div>
+      <div class="stats" id="stats"></div>
+      <div id="aList"></div>
+    </section>
+    <section id="p_table" class="page hidden">
+      <div class="head"><h2>주간 시간표</h2><button class="btn" id="addT">+ 수업 추가</button></div>
+      <div id="tGrid" class="tgrid"></div>
+    </section>
+    <section id="p_notice" class="page hidden">
+      <div class="head"><h2>공지사항</h2><button class="btn" id="addN">+ 공지 작성</button></div>
+      <div id="nList"></div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden"><div class="card mbox"><h3 id="mTitle"></h3><form id="mForm"></form></div></div>
+<script src="api.js"></script>
+<script src="app.js"></script></body></html>
