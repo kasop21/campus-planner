@@ -6,12 +6,22 @@ const api = window.api;
 
 // ---- Auth
 let mode = 'login';
-document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
-  mode = b.dataset.m;
+function openAuth(m) {
+  $('#landing').classList.add('hidden'); $('#auth').classList.remove('hidden');
+  setMode(m || 'login'); window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openAuth(b.dataset.open));
+document.querySelectorAll('[data-scroll]').forEach(b => b.onclick = () => document.getElementById(b.dataset.scroll).scrollIntoView({ behavior: 'smooth' }));
+$('#toHome').onclick = () => { $('#auth').classList.add('hidden'); $('#landing').classList.remove('hidden'); };
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => setMode(b.dataset.m));
+function setMode(m) {
+  mode = m;
+  const b = document.querySelector(`.tab[data-m="${m}"]`);
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('.reg').forEach(x => x.classList.toggle('hidden', mode !== 'register'));
   $('#authBtn').textContent = mode === 'login' ? '로그인' : '회원가입'; $('#authErr').textContent = '';
-});
+  $('#authTitle').textContent = mode === 'login' ? '다시 만나서 반가워요 👋' : '지금 시작해 볼까요? 🚀';
+}
 $('#authForm').onsubmit = async e => {
   e.preventDefault();
   try {
@@ -22,10 +32,10 @@ $('#authForm').onsubmit = async e => {
 };
 $('#logout').onclick = async () => { await api('/api/logout', 'POST'); location.reload(); };
 function start(u) {
-  $('#auth').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#landing').classList.add('hidden'); $('#auth').classList.add('hidden'); $('#app').classList.remove('hidden');
   $('#who').textContent = u.name + '님'; loadAll();
 }
-api('/api/me').then(start).catch(() => $('#auth').classList.remove('hidden'));
+api('/api/me').then(start).catch(() => $('#landing').classList.remove('hidden'));
 
 document.querySelectorAll('.nav').forEach(b => b.onclick = () => {
   document.querySelectorAll('.nav').forEach(x => x.classList.toggle('on', x === b));
