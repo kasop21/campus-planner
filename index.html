@@ -1,25 +1,77 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Campus Planner</title><link rel="stylesheet" href="style.css"></head><body>
+<title>Campus Planner - 대학생 과제·일정 관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
 
+<!-- 랜딩(홈) -->
+<div id="landing" class="hidden">
+  <nav class="top"><div class="logo">🎓 Campus<span>Planner</span></div>
+    <div class="links"><a data-scroll="features">기능</a><a data-scroll="how">이용 방법</a>
+      <button class="btn ghost" data-open="login">로그인</button><button class="btn" data-open="register">무료로 시작</button></div></nav>
+  <section class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="hero-text">
+      <span class="pill">✨ 대학생을 위한 올인원 플래너</span>
+      <h1>과제 마감, 이제<br><em>놓치지 마세요</em></h1>
+      <p>과제·시간표·공지사항을 한곳에서. D-day로 마감을 한눈에 확인하고<br>바쁜 캠퍼스 생활을 가볍게 관리하세요.</p>
+      <div class="cta"><button class="btn big" data-open="register">지금 시작하기 →</button><button class="btn big ghost" data-open="login">로그인</button></div>
+    </div>
+    <div class="mock">
+      <div class="mcard m1"><b>📚 자료구조 레포트</b><span class="badge soon">D-2</span><small>12월 13일 마감</small></div>
+      <div class="mcard m2"><b>✅ 영어회화 발표 준비</b><span class="badge">D-5</span><small>12월 16일 마감</small></div>
+      <div class="mcard m3"><b>🗓 오늘 수업</b><small>09:00 운영체제 · 공학관 301</small><small>13:00 데이터베이스 · 정보관 204</small></div>
+    </div>
+  </section>
+  <section id="features" class="sec">
+    <h2>필요한 기능만, 깔끔하게</h2><p class="lead">복잡한 설정 없이 바로 쓰는 캠퍼스 라이프 도구</p>
+    <div class="grid3">
+      <div class="feat"><i>📝</i><h3>과제 관리</h3><p>과제를 등록하고 수정·삭제하며 완료 체크까지. 마감일 기준으로 자동 정렬돼요.</p></div>
+      <div class="feat"><i>⏰</i><h3>D-day 알림</h3><p>마감 임박은 주황색, 기한 초과는 빨간색으로 표시해 한눈에 알아봐요.</p></div>
+      <div class="feat"><i>🗓</i><h3>주간 시간표</h3><p>요일별 수업과 강의실을 한 화면에서 확인하고 간편하게 편집하세요.</p></div>
+      <div class="feat"><i>📢</i><h3>공지사항</h3><p>학과·동아리 소식을 공유하고 모두가 같은 정보를 확인할 수 있어요.</p></div>
+      <div class="feat"><i>🔐</i><h3>내 계정</h3><p>회원가입 후 로그인하면 나만의 과제와 시간표가 안전하게 저장돼요.</p></div>
+      <div class="feat"><i>📱</i><h3>어디서나</h3><p>PC·태블릿·모바일 어디서든 보기 좋은 반응형 화면을 제공합니다.</p></div>
+    </div>
+  </section>
+  <section id="how" class="sec alt">
+    <h2>3단계로 끝</h2>
+    <div class="grid3 steps">
+      <div><b>1</b><h3>회원가입</h3><p>아이디와 비밀번호만 있으면 OK</p></div>
+      <div><b>2</b><h3>일정 등록</h3><p>과제와 시간표를 입력하세요</p></div>
+      <div><b>3</b><h3>마감 관리</h3><p>D-day를 보며 차근차근 완료</p></div>
+    </div>
+    <button class="btn big" data-open="register">무료로 시작하기</button>
+  </section>
+  <footer>© 2026 Campus Planner · 대학생을 위한 과제 및 일정 관리</footer>
+</div>
+
+<!-- 로그인/회원가입 -->
 <section id="auth" class="auth hidden">
-  <div class="card authbox">
-    <h1>🎓 Campus Planner</h1><p class="sub">과제와 일정을 한눈에 관리하세요</p>
-    <div class="tabs"><button class="tab on" data-m="login">로그인</button><button class="tab" data-m="register">회원가입</button></div>
-    <form id="authForm">
-      <input id="a_user" placeholder="아이디 (영문/숫자 4~20자)" required autocomplete="username">
-      <input id="a_name" placeholder="이름" class="reg hidden">
-      <input id="a_pw" type="password" placeholder="비밀번호 (6자 이상)" required autocomplete="current-password">
-      <button class="btn" id="authBtn">로그인</button>
-      <p class="err" id="authErr"></p>
-    </form>
+  <div class="authwrap">
+    <div class="authside"><div class="logo light">🎓 CampusPlanner</div><h2>과제도 일정도<br>한 번에 정리</h2><p>로그인하고 나만의 캠퍼스 플래너를 시작하세요.</p></div>
+    <div class="authbox">
+      <a id="toHome" class="back">← 홈으로</a>
+      <h1 id="authTitle">다시 만나서 반가워요 👋</h1>
+      <div class="tabs"><button class="tab on" data-m="login">로그인</button><button class="tab" data-m="register">회원가입</button></div>
+      <form id="authForm">
+        <input id="a_user" placeholder="아이디 (영문/숫자 4~20자)" required autocomplete="username">
+        <input id="a_name" placeholder="이름" class="reg hidden">
+        <input id="a_pw" type="password" placeholder="비밀번호 (6자 이상)" required autocomplete="current-password">
+        <button class="btn big full" id="authBtn">로그인</button>
+        <p class="err" id="authErr"></p>
+      </form>
+    </div>
   </div>
 </section>
 
+<!-- 앱 -->
 <div id="app" class="hidden">
-  <header><b>🎓 Campus Planner</b>
-    <nav><button data-p="assign" class="nav on">과제</button><button data-p="table" class="nav">시간표</button><button data-p="notice" class="nav">공지사항</button></nav>
-    <span><span id="who"></span> <button class="btn sm ghost" id="logout">로그아웃</button></span></header>
+  <header><b class="logo">🎓 Campus<span>Planner</span></b>
+    <nav><button data-p="assign" class="nav on">📝 과제</button><button data-p="table" class="nav">🗓 시간표</button><button data-p="notice" class="nav">📢 공지사항</button></nav>
+    <span class="user"><span id="who"></span> <button class="btn sm ghost" id="logout">로그아웃</button></span></header>
+  <div class="banner"><div class="bin"><h2>오늘도 힘내요! 💪</h2><p>마감이 다가오는 과제를 먼저 챙겨 보세요.</p></div></div>
   <main>
     <section id="p_assign" class="page">
       <div class="head"><h2>과제 목록</h2><button class="btn" id="addA">+ 과제 등록</button></div>
